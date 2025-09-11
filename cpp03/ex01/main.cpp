@@ -7,7 +7,7 @@ int main()
     ClapTrap clap("Clappy");
 
     std::cout << "\n----- Creating ScavTrap -----" << std::endl;
-    ScravTrap scav("Scavvy");
+    ScavTrap scav("Scavvy");
 
     std::cout << "\n----- Testing attack() -----" << std::endl;
     clap.attack("target1");
