@@ -17,7 +17,7 @@ public:
     ShrubberyCreationForm(const std::string& target);
     ShrubberyCreationForm(const ShrubberyCreationForm& other);
     ~ShrubberyCreationForm();
-    virtual void executing();
+    virtual void executing() const;
 };
 
 #endif

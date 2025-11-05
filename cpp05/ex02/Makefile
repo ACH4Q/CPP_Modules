@@ -1,6 +1,6 @@
 NAME = exception
 
-SRC = main.cpp Bureaucrat.cpp
+SRC = *.cpp
 
 FLAGS = -Wall -Wextra -Werror -std=c++98
 

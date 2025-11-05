@@ -6,12 +6,15 @@ ShrubberyCreationForm::ShrubberyCreationForm(const ShrubberyCreationForm& other)
 
 ShrubberyCreationForm::~ShrubberyCreationForm(){}
 
-void ShrubberyCreationForm::executing()
+void ShrubberyCreationForm::executing() const
 {
     std::ofstream outfile((this->target + "_shrubbery").c_str());
     if (!outfile.is_open())
+    {
         std::cerr << "cannot open file" << std::endl;
-        outfile << "                                  ,--,        ,--,                 " << std::endl;
+        return;
+    }
+    outfile << "                                  ,--,        ,--,                 " << std::endl;
     outfile << "   ,---,         ,----..        ,--.'|      ,--.'|    ,----..      " << std::endl;
     outfile << "  '  .' \\       /   /   \\    ,--,  | :   ,--,  | :   /   /   \\     " << std::endl;
     outfile << " /  ;    '.    |   :     :,---.'|  : ',---.'|  : '  /   .     :    " << std::endl;

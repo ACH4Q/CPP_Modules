@@ -12,7 +12,7 @@ public:
     PresidentialPardonForm(const std::string& target);
     PresidentialPardonForm(const PresidentialPardonForm& other);
     ~PresidentialPardonForm();
-    virtual void executing();
+    virtual void executing() const;
 };
 
 

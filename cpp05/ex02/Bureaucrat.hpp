@@ -21,6 +21,7 @@ public:
     int GetGrade() const;
     void IncrementGrade();
     void DecrementGrade();
+    void signForm(AForm& form) const ;
 
     class GradeTooLowException : public std::exception
     {

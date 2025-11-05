@@ -3,16 +3,17 @@
 
 #include "AForm.hpp"
 #include <iostream>
+#include <cstdlib>
 
-class RobotomyRequestFor : public AForm 
+class RobotomyRequestForm : public AForm 
 {
 private:
     std::string target;
 public:
-    RobotomyRequestFor(const std::string& target);
-    RobotomyRequestFor(const RobotomyRequestFor& other);
-    ~RobotomyRequestFor();
-    virtual void executing();
+    RobotomyRequestForm(const std::string& target);
+    RobotomyRequestForm(const RobotomyRequestForm& other);
+    ~RobotomyRequestForm();
+    virtual void executing() const;
 };
 
 #endif

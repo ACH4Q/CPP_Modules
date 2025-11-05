@@ -99,6 +99,7 @@ std::ostream& operator<<(std::ostream& os, const AForm& F)
 void AForm::execute(const Bureaucrat& executor) const
 {
     if (!this->boolean)
+        throw AForm::FormNotSignedException();
     if (executor.GetGrade() > this->grade_exec)
         throw AForm::GradeTooLowException();
     this->executing();

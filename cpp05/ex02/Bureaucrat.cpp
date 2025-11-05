@@ -25,19 +25,14 @@ Bureaucrat::Bureaucrat(const std::string& _name, int grade) : name(_name)
     std::cout << "Bureaucrat " << name << "been created by grade " << grade << std::endl;
 }
 
-Bureaucrat::Bureaucrat(const Bureaucrat& other)
-{
-    this->grade = other.grade;
-    std::cout << "copy constructor called for Bureaucrat " << name << std::endl;
-}
+Bureaucrat::Bureaucrat(const Bureaucrat& other) : name(other.name), grade(other.grade) {}
 
 Bureaucrat& Bureaucrat::operator=(const Bureaucrat& other)
 {
     if (this != &other)
     {
-        *this = other;
+        this->grade = other.grade;
     }
-    std::cout << "Bureaucrat " << name << "assigned value" << std::endl;
     return *this;
 }
 
@@ -57,7 +52,8 @@ int Bureaucrat::GetGrade() const
 
 void Bureaucrat::IncrementGrade()
 {
-    grade--;
+    if (grade > 1)
+        grade--;
 }
 
 void Bureaucrat::DecrementGrade()
@@ -85,6 +81,19 @@ std::ostream& operator<<(std::ostream& os, const Bureaucrat& bureaucrat)
     return os;
 }
 
+void Bureaucrat::signForm(AForm& form) const
+{
+    try
+    {
+        form.beSigned(*this);
+        std::cout << this->name << "is signed" << form.GetName() << std::endl;
+    }
+    catch(const std::exception& e)
+    {
+        std::cerr << this->name << "cannot be signed because" << form.GetName() << e.what()  << std::endl;
+    }
+    
+}
 void Bureaucrat::executeForm(AForm const & form) const
 {
     try
