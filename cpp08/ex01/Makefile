@@ -1,6 +1,6 @@
 NAME = STL
 
-SRC = main.cpp
+SRC = main.cpp Span.cpp
 
 FLAGS = -Wall -Wextra -Werror -std=c++98
 
